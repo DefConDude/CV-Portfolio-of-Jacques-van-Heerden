@@ -531,6 +531,47 @@ if (isMobileBookLayout()) {
 })();
 
 /****************************************************************/
+/* Jacques van Heerden (35317906) - Brighton Medical Video      */
+/****************************************************************/
+/* The Brighton thumbnail plays the edited walkthrough in an overlay. The
+   video only starts downloading on first open, and pauses when closed.
+   Without <dialog> support, or for modified clicks, the link simply opens
+   the MP4 itself. */
+(() => {
+    const trigger = document.querySelector('.video-trigger');
+    const viewer = document.getElementById('video-viewer');
+    if (!trigger || !viewer || typeof viewer.showModal !== 'function') return;
+
+    const video = viewer.querySelector('video');
+    const closeBtn = viewer.querySelector('.viewer-close');
+
+    trigger.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (!video.getAttribute('src')) video.setAttribute('src', video.dataset.src);
+        viewer.showModal();
+        document.body.classList.add('viewer-open');
+        video.focus();
+        const playing = video.play();
+        // Autoplay with sound can be refused; the controls are there to start it.
+        if (playing && typeof playing.catch === 'function') playing.catch(() => {});
+    });
+
+    closeBtn.addEventListener('click', () => viewer.close());
+
+    viewer.addEventListener('click', (event) => {
+        if (event.target === viewer) viewer.close();
+    });
+
+    viewer.addEventListener('close', () => {
+        video.pause();
+        document.body.classList.remove('viewer-open');
+        trigger.focus();
+    });
+})();
+
+/****************************************************************/
 /* Jacques van Heerden (35317906) - Bookshelf Notes Viewer      */
 /****************************************************************/
 /* Each book tile opens its nine-slide carousel in a dialog, reusing the
