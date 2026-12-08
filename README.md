@@ -38,7 +38,7 @@ spilling outside the book.
 3. Education & Qualifications
 4. Skills
 5. Flagship AI project — Commercial Credit Review Agent
-6. Brighton Medical System
+6. Brighton Medical System — thumbnail plays a 2:46 edited walkthrough in an overlay
 7. My Bookshelf — 17 books; each tile opens a 9-slide carousel of my notes
 8. Contact
 
@@ -98,6 +98,8 @@ differently, so expect to regenerate on first use elsewhere.
 | `index.html` | All eight pages plus the profile spread |
 | `style.css` | Layout modes, page-relative type scale, components |
 | `script.js` | Page turning, intro sequence, layout-mode detection, project and book viewers |
+| `media/brighton-medical-cut.mp4` | Edited Brighton Medical walkthrough (1080p, 2:46); the full 18-minute version stays on YouTube |
+| `media/brighton-medical-poster.jpg` | Poster frame shown before the video plays |
 | `books/books-data.js` | Bookshelf data: titles, authors, accent colours and slide alt text |
 | `books/<slug>/01–09.webp` | The carousel slides for each book (1080×1350) |
 | `tests/helpers.js` | Viewport list, page registry, geometry probe |
