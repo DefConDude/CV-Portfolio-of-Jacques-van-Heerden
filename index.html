@@ -284,18 +284,23 @@
                         <h1 class="title">My Speediest Project to Date</h1>
 
                         <div class="portfolio-box">
-                            <!-- Opens the edited walkthrough in #video-viewer; the link
-                                 keeps it usable without <dialog> or JavaScript. -->
-                            <a href="media/brighton-medical-cut.mp4" class="img-box video-trigger" aria-haspopup="dialog" aria-label="Play the Brighton Medical System walkthrough (2 min 46 s)">
-                                <img src="portfolio.jpg" alt="Brighton Medical System Screenshot">
-                                <span class="video-play" aria-hidden="true"><i class='bx bx-play'></i></span>
-                                <span class="video-length" aria-hidden="true">2:46</span>
-                            </a>
+                            <!-- The edited walkthrough plays right here on the page. The
+                                 cover is the thumbnail; the player's own controls
+                                 handle volume, seeking and full screen. -->
+                            <div class="img-box video-box">
+                                <video controls playsinline preload="none" src="media/brighton-medical-cut.mp4" aria-label="Brighton Medical System walkthrough">
+                                    Your browser can't play this video. <a href="media/brighton-medical-cut.mp4">Download it</a> instead.
+                                </video>
+                                <button type="button" class="video-cover" aria-label="Play the Brighton Medical System walkthrough (2 min 46 s)">
+                                    <img src="media/brighton-medical-thumb.jpg" alt="Brighton Medical System walkthrough: 2 weeks, 1 developer, 0 AI">
+                                    <span class="video-play" aria-hidden="true"><i class='bx bx-play'></i></span>
+                                    <span class="video-length" aria-hidden="true">2:46</span>
+                                </button>
+                            </div>
 
                             <div class="info-box">
                                 <div class="info-title">
                                     <h3>Brighton Medical System</h3>
-                                    <a href="https://youtu.be/3U7p3gVPq2c" target="_blank" rel="noopener noreferrer">Full walkthrough<i class='bx bx-link-external'></i></a>
                                 </div>
                                 <p>Description:</p>
                                 <p>A two-week build combining a desktop app and a web portal with secure admin/client logins. Built in ASP.NET with smart use of cookies and caching for fast, seamless healthcare access.</p>
@@ -438,22 +443,6 @@
         <div class="viewer-frame">
             <div class="viewer-loading" aria-hidden="true"><i class='bx bx-loader-alt bx-spin'></i></div>
             <iframe title="Credit Assist project showcase" data-src="https://defcondude.github.io/flagship-ai-project/" loading="lazy"></iframe>
-        </div>
-    </dialog>
-
-    <!-- Jacques van Heerden (35317906) - Brighton Medical Video Viewer -->
-    <dialog class="project-viewer video-viewer" id="video-viewer" aria-labelledby="video-viewer-title">
-        <div class="viewer-bar">
-            <h2 class="viewer-title" id="video-viewer-title"><i class='bx bx-play-circle' aria-hidden="true"></i> Brighton Medical System: walkthrough</h2>
-            <div class="viewer-actions">
-                <a class="viewer-btn" href="https://youtu.be/3U7p3gVPq2c" target="_blank" rel="noopener noreferrer" aria-label="Watch the full 18-minute walkthrough on YouTube"><i class='bx bxl-youtube' aria-hidden="true"></i><span>Full version</span></a>
-                <button type="button" class="viewer-btn viewer-close" aria-label="Close video and return to portfolio"><i class='bx bx-x' aria-hidden="true"></i><span>Close</span></button>
-            </div>
-        </div>
-        <div class="video-stage">
-            <video controls playsinline preload="none" poster="media/brighton-medical-poster.jpg" data-src="media/brighton-medical-cut.mp4">
-                Your browser can't play this video. <a href="media/brighton-medical-cut.mp4">Download it</a> instead.
-            </video>
         </div>
     </dialog>
 
