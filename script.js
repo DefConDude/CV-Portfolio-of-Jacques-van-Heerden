@@ -431,6 +431,10 @@ if (isMobileBookLayout()) {
         let startY = null;
 
         wrapper.addEventListener('pointerdown', (event) => {
+            if (event.target.closest('video')) {
+                startX = null;
+                return;
+            }
             startX = event.clientX;
             startY = event.clientY;
         });
@@ -533,42 +537,35 @@ if (isMobileBookLayout()) {
 /****************************************************************/
 /* Jacques van Heerden (35317906) - Brighton Medical Video      */
 /****************************************************************/
-/* The Brighton thumbnail plays the edited walkthrough in an overlay. The
-   video only starts downloading on first open, and pauses when closed.
-   Without <dialog> support, or for modified clicks, the link simply opens
-   the MP4 itself. */
+/* The edited walkthrough plays inside the booklet page. The thumbnail covers
+   the player until it is clicked; after that the native controls take over,
+   including full screen. Nothing downloads until play is pressed, and the
+   video pauses whenever the reader turns away from the page. */
 (() => {
-    const trigger = document.querySelector('.video-trigger');
-    const viewer = document.getElementById('video-viewer');
-    if (!trigger || !viewer || typeof viewer.showModal !== 'function') return;
+    const box = document.querySelector('.video-box');
+    if (!box) return;
 
-    const video = viewer.querySelector('video');
-    const closeBtn = viewer.querySelector('.viewer-close');
+    const video = box.querySelector('video');
+    const cover = box.querySelector('.video-cover');
 
-    trigger.addEventListener('click', (event) => {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
+    cover.addEventListener('click', (event) => {
         event.stopPropagation();
-        if (!video.getAttribute('src')) video.setAttribute('src', video.dataset.src);
-        viewer.showModal();
-        document.body.classList.add('viewer-open');
+        box.classList.add('is-playing');
         video.focus();
         const playing = video.play();
         // Autoplay with sound can be refused; the controls are there to start it.
         if (playing && typeof playing.catch === 'function') playing.catch(() => {});
     });
 
-    closeBtn.addEventListener('click', () => viewer.close());
-
-    viewer.addEventListener('click', (event) => {
-        if (event.target === viewer) viewer.close();
+    // Turning a page (desktop book) or changing surface (mobile book) pauses it.
+    const pause = () => { if (!video.paused) video.pause(); };
+    const observer = new MutationObserver((records) => {
+        if (records.some((r) => r.oldValue !== r.target.getAttribute(r.attributeName))) pause();
     });
-
-    viewer.addEventListener('close', () => {
-        video.pause();
-        document.body.classList.remove('viewer-open');
-        trigger.focus();
+    document.querySelectorAll('.book-page').forEach((page) => {
+        observer.observe(page, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
     });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-surface'], attributeOldValue: true });
 })();
 
 /****************************************************************/
