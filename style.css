@@ -1170,16 +1170,63 @@ body {
   transform: scale(1.1);
 }
 
-/* Video thumbnail: play button and running time over the screenshot */
-.portfolio-box .video-trigger {
+/* Brighton video: plays inline in the page. The thumbnail button covers the
+   player until it is pressed; the video letterboxes on black inside the box,
+   and its own controls offer full screen. */
+.portfolio-box .video-box {
   position: relative;
-  cursor: pointer;
+  background: #000;
 }
 
-.video-trigger .video-play {
+.video-box video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-box video:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: -2px;
+}
+
+.video-box .video-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-box.is-playing .video-cover {
+  display: none;
+}
+
+.video-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.video-cover:hover img,
+.video-cover:focus-visible img {
+  transform: scale(1.05);
+}
+
+/* Play button sits over the app screenshot on the right of the thumbnail. */
+.video-cover .video-play {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 74%;
   display: grid;
   place-items: center;
   width: clamp(2.6rem, 6vh, 3.6rem);
@@ -1191,19 +1238,29 @@ body {
   box-shadow: 0 0 0 .4rem rgba(var(--main-color-rgb), .3), 0 .3rem 1rem rgba(0, 0, 0, .45);
   transform: translate(-50%, -50%);
   transition: transform .3s ease, box-shadow .3s ease;
+  animation: video-pulse 2.4s ease-out infinite;
 }
 
-.video-trigger .video-play i {
+.video-cover .video-play i {
   margin-left: .12em; /* optically centre the triangle */
 }
 
-.video-trigger:hover .video-play,
-.video-trigger:focus-visible .video-play {
+.video-cover:hover .video-play,
+.video-cover:focus-visible .video-play {
   transform: translate(-50%, -50%) scale(1.12);
-  box-shadow: 0 0 0 .6rem rgba(var(--main-color-rgb), .35), 0 .3rem 1rem rgba(0, 0, 0, .45);
 }
 
-.video-trigger .video-length {
+@keyframes video-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--main-color-rgb), .55), 0 .3rem 1rem rgba(0, 0, 0, .45); }
+  70%  { box-shadow: 0 0 0 .9rem rgba(var(--main-color-rgb), 0), 0 .3rem 1rem rgba(0, 0, 0, .45); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--main-color-rgb), 0), 0 .3rem 1rem rgba(0, 0, 0, .45); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-cover .video-play { animation: none; }
+}
+
+.video-cover .video-length {
   position: absolute;
   right: .5rem;
   bottom: .5rem;
@@ -1216,9 +1273,9 @@ body {
   letter-spacing: .03em;
 }
 
-.video-trigger:focus-visible {
+.video-cover:focus-visible {
   outline: 2px solid var(--white-color);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 
 .portfolio-box .info-box {
@@ -1549,33 +1606,6 @@ body {
 
 body.viewer-open {
   overflow: hidden;
-}
-
-/* Brighton video viewer: the player is sized to the video, not the screen */
-.video-viewer {
-  height: auto;
-  max-height: calc(100dvh - 2rem);
-}
-
-.video-stage {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  background: #000;
-}
-
-.video-stage video {
-  display: block;
-  width: 100%;
-  max-height: calc(100dvh - 6rem);
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-
-.video-stage video:focus-visible {
-  outline: 2px solid var(--main-color);
-  outline-offset: -2px;
 }
 
 @media (max-width: 600px) {
