@@ -1,4 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap");
 
 * {
   margin: 0;
@@ -7,19 +7,24 @@
   text-decoration: none;
   border: none;
   outline: none;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 :root {
-  /* Mint Group brand palette — from their logo and corporate identity */
-  --bg-color: #002b5c;
-  --main-color: #7ab800;
-  --main-color-rgb: 122, 184, 0;
-  --text-color: #f2f4f7;
-  --second-text-color: #b8c8d8;
+  /* Innovation Decoded brand palette — from innovationdecoded.com's dark
+     theme (navy, turquoise accent) and its purple-to-blue logo gradient */
+  --bg-color: #141430;
+  --main-color: #07c2c9;
+  --main-color-rgb: 7, 194, 201;
+  --brand-purple: #9d4ccd;
+  --brand-blue: #3876ff;
+  --brand-gradient: linear-gradient(90deg, var(--brand-purple), var(--brand-blue));
+  --text-color: #f4f3f8;
+  --second-text-color: #c3c3dc;
   --white-color: #fff;
-  --cover-color: linear-gradient(135deg, #7ab800, #5a9a00);
-  --pages-color: linear-gradient(160deg, #001f42, #002e5e);
+  --display-font: "Sora", "Inter", sans-serif;
+  --cover-color: linear-gradient(135deg, #9d4ccd, #3876ff);
+  --pages-color: linear-gradient(160deg, #1d1d3f, #26264f);
   --border: .125rem solid var(--main-color);
   --box-shadow: 0 0 .6rem rgba(var(--main-color-rgb), .3);
 }
@@ -501,6 +506,7 @@ body {
   }
 
   .cover.cover-right .cover-brand h2 {
+    font-family: var(--display-font);
     font-size: clamp(1.5rem, 7vw, 2.4rem);
     font-weight: 700;
     margin-bottom: .5rem;
@@ -532,7 +538,7 @@ body {
     justify-content: center;
     gap: 1rem;
     padding: .6rem 1rem;
-    background: rgba(0, 31, 66, .92);
+    background: rgba(20, 20, 48, .92);
     border-top: var(--border);
   }
 
@@ -996,8 +1002,10 @@ body {
   align-items: center;
   min-width: 8rem;
   height: 2.5rem;
-  background: var(--main-color);
+  background: var(--brand-gradient);
+  background-color: var(--brand-purple);
   border: var(--border);
+  border-color: transparent;
   border-radius: .3rem;
   font-size: .9rem;
   color: var(--white-color);
@@ -1013,22 +1021,27 @@ body {
 .btn:hover,
 .btn:active {
   background: transparent;
+  border-color: var(--main-color);
   color: var(--main-color);
 }
 
 .btn-box .btn:nth-child(2) {
   background: transparent;
+  border-color: var(--main-color);
   color: var(--main-color);
 }
 
 .btn-box .btn:nth-child(2):hover,
 .btn-box .btn:nth-child(2):active {
-  background: var(--main-color);
+  background: var(--brand-gradient);
+  background-color: var(--brand-purple);
+  border-color: transparent;
   color: var(--white-color);
 }
 
 /* Title Styles */
 .title {
+  font-family: var(--display-font);
   text-align: center;
   margin-bottom: 1.2rem;
   font-size: clamp(1.3rem, 4vw, 1.8rem);
@@ -1267,7 +1280,7 @@ body {
   bottom: .5rem;
   padding: .1rem .45rem;
   border-radius: .3rem;
-  background: rgba(0, 22, 50, .85);
+  background: rgba(20, 20, 48, .85);
   color: var(--text-color);
   font-size: .75rem;
   font-weight: 600;
@@ -1495,7 +1508,7 @@ body {
 }
 
 .project-viewer::backdrop {
-  background: rgba(0, 15, 35, .8);
+  background: rgba(14, 14, 34, .8);
   backdrop-filter: blur(4px);
 }
 
@@ -1987,9 +2000,8 @@ body.viewer-open {
 
 /* ------------------------------------------------------------------
    Jacques van Heerden (35317906) - Bookshelf
-   Seventeen books as tappable tiles; each opens its carousel of notes in
-   the book viewer below. Two compact columns so the whole shelf fits one
-   book page without scrolling.
+   My top books (six at most) as tappable tiles; each opens its carousel of
+   notes in the book viewer below. One roomy column with title and author.
    ------------------------------------------------------------------ */
 .shelf-hint {
   display: flex;
@@ -2006,18 +2018,18 @@ body.viewer-open {
 }
 
 .services-box.book-shelf {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .45rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
   margin-bottom: 0;
 }
 
 .services-box .book-tile {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: .75rem;
   width: 100%;
-  min-height: 2.25rem;
-  padding: .35rem .6rem;
+  min-height: 3.4rem;
+  padding: .55rem .9rem;
   text-align: left;
   font: inherit;
   color: var(--text-color);
@@ -2027,17 +2039,30 @@ body.viewer-open {
 
 .book-tile .book-dot {
   flex-shrink: 0;
-  width: .6rem;
-  height: .6rem;
+  width: .75rem;
+  height: .75rem;
   border-radius: 50%;
   background: var(--book-accent, var(--main-color));
   box-shadow: 0 0 .4rem var(--book-accent, var(--main-color));
 }
 
+.book-tile .book-text {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  min-width: 0;
+}
+
 .book-tile .book-name {
-  font-size: clamp(.75rem, 2vw, .88rem);
-  font-weight: 500;
+  font-size: clamp(.85rem, 2.2vw, 1rem);
+  font-weight: 600;
   line-height: 1.25;
+}
+
+.book-tile .book-author {
+  font-size: clamp(.72rem, 1.8vw, .82rem);
+  color: var(--second-text-color);
+  line-height: 1.2;
 }
 
 .services-box .book-tile:hover,
@@ -2053,16 +2078,20 @@ body.viewer-open {
 
 @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
   .page-content .services-box.book-shelf {
-    gap: clamp(.3rem, .9vh, .5rem);
+    gap: clamp(.45rem, 1.4vh, .8rem);
   }
 
   .page-content .book-tile {
-    min-height: clamp(2rem, 4.6vh, 2.5rem);
-    padding: clamp(.2rem, .6vh, .4rem) .55rem;
+    min-height: clamp(2.8rem, 7vh, 3.8rem);
+    padding: clamp(.35rem, 1vh, .6rem) .85rem;
   }
 
   .page-content .book-tile .book-name {
-    font-size: clamp(.68rem, 1.35vh, .82rem);
+    font-size: clamp(.8rem, 1.8vh, 1rem);
+  }
+
+  .page-content .book-tile .book-author {
+    font-size: clamp(.68rem, 1.4vh, .8rem);
   }
 
   .page-content .shelf-hint {
@@ -2128,7 +2157,7 @@ body.viewer-open {
   height: 3rem;
   border: var(--border);
   border-radius: 50%;
-  background: rgba(0, 43, 92, .85);
+  background: rgba(29, 29, 63, .85);
   color: var(--main-color);
   font-size: 2rem;
   cursor: pointer;

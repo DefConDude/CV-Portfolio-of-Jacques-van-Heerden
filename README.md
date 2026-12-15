@@ -39,7 +39,7 @@ spilling outside the book.
 4. Skills
 5. Flagship AI project — Commercial Credit Review Agent
 6. Brighton Medical System — a 2:46 edited walkthrough plays inline in the page (full screen from the player controls)
-7. My Bookshelf — 17 books; each tile opens a 9-slide carousel of my notes
+7. My Top Books — my top books (six at most); each tile opens a 9-slide carousel of my notes
 8. Contact
 
 ## Tests
