@@ -69,5 +69,39 @@ window.BOOK_NOTES = [
       "Sharpen the saw.",
       "Effectiveness starts inside. Which habit are you working on this year?"
     ]
+  },
+  {
+    "slug": "12-rules-for-life",
+    "title": "12 Rules for Life",
+    "author": "Jordan B. Peterson",
+    "accent": "#B89CFF",
+    "alts": [
+      "Cover: 12 Rules for Life. Jordan B. Peterson's 12 rules, two per slide, in plain words.",
+      "Start with yourself.",
+      "Choose your company and your yardstick.",
+      "Order begins at home.",
+      "Meaning and truth.",
+      "Listen and speak well.",
+      "Let life be life.",
+      "Meaning comes from responsibility.",
+      "Start with one rule. Which rule hits hardest for you?"
+    ]
+  },
+  {
+    "slug": "thinking-fast-and-slow",
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "accent": "#5AB0FF",
+    "alts": [
+      "Cover: Thinking, Fast and Slow. 7 ideas from Daniel Kahneman's book on how we really make decisions.",
+      "Your mind runs at two speeds.",
+      "What you see is all there is.",
+      "The first number sticks.",
+      "Losses hurt about twice as much as gains feel good.",
+      "Easy to recall isn't the same as likely.",
+      "It'll take longer than you think.",
+      "You remember the peak and the end.",
+      "Slow down when it matters. Which bias catches you most often?"
+    ]
   }
 ];
