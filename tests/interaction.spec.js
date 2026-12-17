@@ -41,19 +41,19 @@ test.describe('book layout interactions', () => {
   });
 
   test('pages can be turned all the way to the contact page', async ({ page }) => {
-    for (const id of ['turn-1', 'turn-2', 'turn-3', 'turn-4']) {
+    for (const id of ['turn-1', 'turn-2', 'turn-3', 'turn-4', 'turn-5']) {
       await page.locator(`#${id} .page-front .next-btn`).click();
       await expect(page.locator(`#${id}`)).toHaveClass(/\bturn\b/);
     }
-    expect(await turnedIds(page)).toEqual(['turn-1', 'turn-2', 'turn-3', 'turn-4']);
-    await expect(page.locator('#turn-4 .page-back .contact-box')).toBeVisible();
+    expect(await turnedIds(page)).toEqual(['turn-1', 'turn-2', 'turn-3', 'turn-4', 'turn-5']);
+    await expect(page.locator('#turn-5 .page-back .contact-box')).toBeVisible();
   });
 
   test('"Contact Me" opens the book to the contact page', async ({ page }) => {
     await page.locator('.btn.contact-me').click();
     await expect
       .poll(() => turnedIds(page), { timeout: 8000 })
-      .toEqual(['turn-1', 'turn-2', 'turn-3', 'turn-4']);
+      .toEqual(['turn-1', 'turn-2', 'turn-3', 'turn-4', 'turn-5']);
   });
 
   test('"Profile" closes the book again', async ({ page }) => {
@@ -101,7 +101,7 @@ test.describe('book layout interactions', () => {
     // it fully settle before driving the next action.
     await page.locator('.btn.contact-me').click();
     await page.waitForTimeout(2500);
-    await expect(page.locator('#turn-4 .page-back .contact-box')).toBeVisible();
+    await expect(page.locator('#turn-5 .page-back .contact-box')).toBeVisible();
 
     // "Back to Profile" closes the whole book again.
     await page.locator('.back-profile').click();
@@ -200,7 +200,7 @@ test.describe('layout mode switching', () => {
     // first and last faces are visibility:hidden at rest.
     await expect(page.locator('.profile-page h2')).toBeVisible();
     await expect(page.locator('#turn-1 .page-front')).toHaveCSS('visibility', 'hidden');
-    await expect(page.locator('#turn-4 .page-back')).toHaveCSS('visibility', 'hidden');
+    await expect(page.locator('#turn-5 .page-back')).toHaveCSS('visibility', 'hidden');
 
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(scrollWidth).toBeLessThanOrEqual(391);

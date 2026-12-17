@@ -260,8 +260,8 @@ if (isBookLayout()) {
 /* Jacques van Heerden (35317906) - Mobile Flip-Book Controller */
 /****************************************************************/
 /* A single-page 3D flip book for phones and portrait/narrow viewports. It
-   shows one of nine reading surfaces at a time (profile + eight faces),
-   driven by html[data-surface=0..8], with a rotateY page turn that reuses the
+   shows one of eleven reading surfaces at a time (profile + ten faces),
+   driven by html[data-surface=0..10], with a rotateY page turn that reuses the
    desktop 1s cubic-bezier feel. Entirely gated behind isMobileBookLayout() so
    it is inert in the desktop-book and scroll-stack modes, mirroring the
    isBookLayout() gate above. */
@@ -273,7 +273,7 @@ const MOBILE_COVER_OPEN_AT = 2100;
 if (isMobileBookLayout()) {
     const html = document.documentElement;
 
-    // The nine surfaces in reading order — same selectors (and order) the
+    // The eleven surfaces in reading order — same selectors (and order) the
     // tests' BOOK_PAGES uses. Resolved once; nulls filtered defensively.
     const SURFACE_SELECTORS = [
         '.book-page.page-left',
@@ -285,6 +285,8 @@ if (isMobileBookLayout()) {
         '#turn-3 .page-back',
         '#turn-4 .page-front',
         '#turn-4 .page-back',
+        '#turn-5 .page-front',
+        '#turn-5 .page-back',
     ];
     const surfaces = SURFACE_SELECTORS
         .map((sel) => document.querySelector(sel))
@@ -461,7 +463,7 @@ if (isMobileBookLayout()) {
         });
     }
 
-    // Contact Me on mobile jumps straight to the contact surface (index 8).
+    // Contact Me on mobile jumps straight to the contact surface (the last one).
     // The desktop handler on this same element early-returns off isBookLayout(),
     // so the two listeners never both act on one event.
     const contactMeBtnMobile = document.querySelector('.btn.contact-me');

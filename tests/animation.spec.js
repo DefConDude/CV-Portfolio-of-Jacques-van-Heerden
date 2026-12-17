@@ -192,11 +192,11 @@ test.describe('intro animation sequence (book layout)', () => {
     });
 
     // Every sheet must have closed.
-    expect(closeEvents.length).toBe(4);
+    expect(closeEvents.length).toBe(5);
 
-    // They should close back-to-front: turn-4, turn-3, turn-2, turn-1.
+    // They should close back-to-front: turn-5, turn-4, turn-3, turn-2, turn-1.
     const order = closeEvents.map(([id]) => id);
-    expect(order).toEqual(['turn-4', 'turn-3', 'turn-2', 'turn-1']);
+    expect(order).toEqual(['turn-5', 'turn-4', 'turn-3', 'turn-2', 'turn-1']);
 
     // Each sheet starts its flip a little after the previous one — enough to
     // see a cascade (not simultaneous). The scheduled stagger is 200ms, but a

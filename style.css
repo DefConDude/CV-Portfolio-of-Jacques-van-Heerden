@@ -313,7 +313,7 @@ body {
 /* ------------------------------------------------------------------
    Mobile single-page 3D flip book: taller than the fallback floor and
    NOT the desktop book. One of nine reading surfaces shows at a time,
-   driven by html[data-surface=0..8]; pages turn with a rotateY flip
+   driven by html[data-surface=0..10]; pages turn with a rotateY flip
    that reuses the desktop 1s cubic-bezier timing. No !important is
    needed because the broad block no longer fights these elements in
    this range (see the split above).
@@ -360,14 +360,15 @@ body {
     display: block;
   }
 
-  /* Promote the nine surfaces to fixed, full-viewport, stacked layers.
+  /* Promote the eleven surfaces to fixed, full-viewport, stacked layers.
      inset:0 + width/height:100% (NOT 100vw/100vh) so the scrollbar gutter
      never produces a sliver of horizontal overflow on a tall surface. */
   .book-page.page-left,
   #turn-1 .page-front, #turn-1 .page-back,
   #turn-2 .page-front, #turn-2 .page-back,
   #turn-3 .page-front, #turn-3 .page-back,
-  #turn-4 .page-front, #turn-4 .page-back {
+  #turn-4 .page-front, #turn-4 .page-back,
+  #turn-5 .page-front, #turn-5 .page-back {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -403,7 +404,9 @@ body {
   html[data-surface="5"] #turn-3 .page-front,
   html[data-surface="6"] #turn-3 .page-back,
   html[data-surface="7"] #turn-4 .page-front,
-  html[data-surface="8"] #turn-4 .page-back {
+  html[data-surface="8"] #turn-4 .page-back,
+  html[data-surface="9"] #turn-5 .page-front,
+  html[data-surface="10"] #turn-5 .page-back {
     visibility: visible;
     z-index: 2;
   }
@@ -435,7 +438,9 @@ body {
   html[data-flip="next"][data-surface="5"] #turn-3 .page-front,
   html[data-flip="next"][data-surface="6"] #turn-3 .page-back,
   html[data-flip="next"][data-surface="7"] #turn-4 .page-front,
-  html[data-flip="next"][data-surface="8"] #turn-4 .page-back {
+  html[data-flip="next"][data-surface="8"] #turn-4 .page-back,
+  html[data-flip="next"][data-surface="9"] #turn-5 .page-front,
+  html[data-flip="next"][data-surface="10"] #turn-5 .page-back {
     animation: mnav-flip-in-next 1s cubic-bezier(.645, .045, .355, 1);
   }
 
@@ -447,7 +452,9 @@ body {
   html[data-flip="prev"][data-surface="5"] #turn-3 .page-front,
   html[data-flip="prev"][data-surface="6"] #turn-3 .page-back,
   html[data-flip="prev"][data-surface="7"] #turn-4 .page-front,
-  html[data-flip="prev"][data-surface="8"] #turn-4 .page-back {
+  html[data-flip="prev"][data-surface="8"] #turn-4 .page-back,
+  html[data-flip="prev"][data-surface="9"] #turn-5 .page-front,
+  html[data-flip="prev"][data-surface="10"] #turn-5 .page-back {
     animation: mnav-flip-in-prev 1s cubic-bezier(.645, .045, .355, 1);
   }
 
@@ -615,7 +622,8 @@ body {
   #turn-1 .page-front, #turn-1 .page-back,
   #turn-2 .page-front, #turn-2 .page-back,
   #turn-3 .page-front, #turn-3 .page-back,
-  #turn-4 .page-front, #turn-4 .page-back {
+  #turn-4 .page-front, #turn-4 .page-back,
+  #turn-5 .page-front, #turn-5 .page-back {
     transition: none !important;
     animation: none !important;
   }
@@ -2429,4 +2437,121 @@ body.viewer-open {
     background: var(--main-color);
     color: var(--white-color);
   }
+}
+
+/* Jacques van Heerden (35317906) - Beyond Work page (page 8).
+   Personal ventures and interests, kept visibly separate from Mint Group
+   by the note at the bottom of the page. */
+.beyond-box {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+
+.beyond-card {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  padding: .8rem .9rem;
+  border: var(--border);
+  border-radius: .5rem;
+  background: rgba(var(--main-color-rgb), .05);
+}
+
+.beyond-card > i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: rgba(var(--main-color-rgb), .12);
+  color: var(--main-color);
+  font-size: 1.35rem;
+}
+
+.beyond-card h3 {
+  font-family: var(--display-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: .2rem;
+}
+
+.beyond-card p {
+  font-size: .85rem;
+  line-height: 1.45;
+  color: var(--second-text-color);
+}
+
+.beyond-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .9rem;
+  margin-top: .4rem;
+}
+
+.beyond-links a {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--main-color);
+}
+
+.beyond-links a:hover,
+.beyond-links a:focus-visible {
+  text-decoration: underline;
+}
+
+.beyond-note {
+  display: flex;
+  gap: .4rem;
+  margin-top: .9rem;
+  font-size: .74rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--second-text-color);
+}
+
+.beyond-note i {
+  flex: none;
+  margin-top: .1rem;
+  font-style: normal;
+  color: var(--main-color);
+}
+
+/* Jacques van Heerden (35317906) - Certifications page (page 9). */
+.cert-box {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.cert-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+  padding: .26rem 0;
+  border-bottom: 1px solid rgba(var(--main-color-rgb), .15);
+  font-size: .84rem;
+  line-height: 1.35;
+  color: var(--text-color);
+}
+
+.cert-list time {
+  flex: none;
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--main-color);
+}
+
+.cert-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.cert-cta .btn i {
+  margin-right: .35rem;
+  font-size: 1.1em;
 }
