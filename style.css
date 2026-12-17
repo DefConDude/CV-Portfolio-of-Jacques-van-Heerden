@@ -828,20 +828,21 @@ body {
     }
 
     .page-content .workeduc-box .workeduc-content {
-      margin-bottom: clamp(.5rem, 2.6cqh, .9rem);
+      margin-bottom: clamp(.5rem, 3cqh, 1.05rem);
     }
 
     .page-content .workeduc-content .year {
-      font-size: clamp(.7rem, min(2.5cqh, 3.3cqw), .9rem);
+      font-size: clamp(.7rem, min(2.6cqh, 3.5cqw), .95rem);
     }
 
     .page-content .workeduc-content h3 {
-      font-size: clamp(.82rem, min(2.85cqh, 3.7cqw), 1rem);
-      margin: clamp(.1rem, .8cqh, .28rem) 0;
+      font-size: clamp(.82rem, min(3.1cqh, 4cqw), 1.1rem);
+      margin: clamp(.1rem, .9cqh, .32rem) 0;
     }
 
     .page-content .workeduc-content p {
-      font-size: clamp(.72rem, min(2.4cqh, 3.1cqw), .85rem);
+      font-size: clamp(.72rem, min(2.62cqh, 3.45cqw), .95rem);
+      line-height: 1.45;
     }
 
     .page-content .services-box {
@@ -880,7 +881,7 @@ body {
 
     .page-content .project-box .project-summary,
     .page-content .project-box .project-points li {
-      font-size: clamp(.7rem, min(2.4cqh, 3.1cqw), .88rem);
+      font-size: clamp(.7rem, min(2.6cqh, 3.4cqw), .95rem);
     }
 
     .page-content .project-box .project-points li {
@@ -892,7 +893,7 @@ body {
     }
 
     .page-content .portfolio-box .img-box {
-      height: clamp(6rem, 32cqh, 13rem);
+      height: clamp(6rem, 40cqh, 17rem);
     }
 
     .page-content .portfolio-box .info-box .info-title h3 {
@@ -900,7 +901,7 @@ body {
     }
 
     .page-content .portfolio-box .info-box p {
-      font-size: clamp(.7rem, min(2.4cqh, 3.1cqw), .9rem);
+      font-size: clamp(.7rem, min(2.62cqh, 3.45cqw), .98rem);
     }
 
     .page-content .contact-details li {
