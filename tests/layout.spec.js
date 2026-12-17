@@ -386,6 +386,8 @@ const SURFACE_SELECTORS = [
   '#turn-3 .page-back',
   '#turn-4 .page-front',
   '#turn-4 .page-back',
+  '#turn-5 .page-front',
+  '#turn-5 .page-back',
 ];
 
 for (const viewport of VIEWPORTS.filter((v) => v.mode === 'mobile-book')) {

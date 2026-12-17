@@ -175,10 +175,22 @@ const BOOK_PAGES = [
     number: '7',
   },
   {
-    label: 'contact',
+    label: 'beyond-work',
     selector: '#turn-4 .page-back',
     scroller: '#turn-4 .page-back .page-content',
     number: '8',
+  },
+  {
+    label: 'certifications',
+    selector: '#turn-5 .page-front',
+    scroller: '#turn-5 .page-front .page-content',
+    number: '9',
+  },
+  {
+    label: 'contact',
+    selector: '#turn-5 .page-back',
+    scroller: '#turn-5 .page-back .page-content',
+    number: '10',
   },
 ];
 

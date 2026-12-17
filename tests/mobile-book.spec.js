@@ -38,6 +38,8 @@ const SURFACE_SELECTORS = [
   '#turn-3 .page-back',
   '#turn-4 .page-front',
   '#turn-4 .page-back',
+  '#turn-5 .page-front',
+  '#turn-5 .page-back',
 ];
 
 const surfaceAttr = (page) =>
@@ -187,11 +189,11 @@ for (const viewport of [MOBILE_VP, PORTRAIT_VP]) {
     test('the indicator reflects the current position out of 9', async ({ page }) => {
       await openPortfolio(page, viewport, { flatten: false });
       await openCover(page);
-      await expect(page.locator('.mobile-indicator')).toHaveText('1 / 9');
+      await expect(page.locator('.mobile-indicator')).toHaveText('1 / 11');
 
       await page.locator('.mnav-next').click();
       await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('1');
-      await expect(page.locator('.mobile-indicator')).toHaveText('2 / 9');
+      await expect(page.locator('.mobile-indicator')).toHaveText('2 / 11');
     });
 
     test('back-to-profile returns to the first surface from anywhere', async ({ page }) => {
@@ -207,7 +209,7 @@ for (const viewport of [MOBILE_VP, PORTRAIT_VP]) {
 
       await page.locator('.mnav-home').click();
       await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('0');
-      await expect(page.locator('.mobile-indicator')).toHaveText('1 / 9');
+      await expect(page.locator('.mobile-indicator')).toHaveText('1 / 11');
     });
 
     test('next on the last surface and prev on the first are no-ops without errors', async ({ page }) => {
@@ -223,7 +225,7 @@ for (const viewport of [MOBILE_VP, PORTRAIT_VP]) {
 
       // Jump to the last surface via Contact Me, then try to advance past it.
       await page.locator('.btn.contact-me').click();
-      await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('8');
+      await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('10');
       await expect(page.locator('.mnav-next')).toBeDisabled();
 
       expect(errors, `console errors: ${errors.join(' | ')}`).toEqual([]);
@@ -237,12 +239,12 @@ for (const viewport of [MOBILE_VP, PORTRAIT_VP]) {
       await openCover(page);
 
       await page.locator('.btn.contact-me').click();
-      await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('8');
+      await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('10');
 
-      // The anchor jump was suppressed (no #turn-4 in the URL).
+      // The anchor jump was suppressed (no #turn-5 in the URL).
       const hash = await page.evaluate(() => location.hash);
-      expect(hash).not.toBe('#turn-4');
-      await expect(page.locator('.mobile-indicator')).toHaveText('9 / 9');
+      expect(hash).not.toBe('#turn-5');
+      await expect(page.locator('.mobile-indicator')).toHaveText('11 / 11');
       expect(errors, `console errors: ${errors.join(' | ')}`).toEqual([]);
     });
 
@@ -258,15 +260,15 @@ for (const viewport of [MOBILE_VP, PORTRAIT_VP]) {
       await openPortfolio(page, viewport, { flatten: false });
       await openCover(page);
       await page.locator('.btn.contact-me').click();
-      await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('8');
+      await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('10');
 
-      const form = page.locator('#turn-4 .page-back form');
+      const form = page.locator('#turn-5 .page-back form');
       await expect(form).toHaveAttribute('action', 'https://formspree.io/f/xvgqkwkz');
       await expect(form).toHaveAttribute('method', /post/i);
-      await expect(page.locator('#turn-4 .page-back input[name="name"]')).toBeVisible();
-      await expect(page.locator('#turn-4 .page-back input[name="_replyto"]')).toBeVisible();
-      await expect(page.locator('#turn-4 .page-back textarea[name="message"]')).toBeVisible();
-      await expect(page.locator('#turn-4 .page-back input[type="submit"]')).toBeVisible();
+      await expect(page.locator('#turn-5 .page-back input[name="name"]')).toBeVisible();
+      await expect(page.locator('#turn-5 .page-back input[name="_replyto"]')).toBeVisible();
+      await expect(page.locator('#turn-5 .page-back textarea[name="message"]')).toBeVisible();
+      await expect(page.locator('#turn-5 .page-back input[type="submit"]')).toBeVisible();
     });
 
     test('keyboard focus stays within the nav when the Next end is reached', async ({ page }) => {
@@ -275,14 +277,14 @@ for (const viewport of [MOBILE_VP, PORTRAIT_VP]) {
 
       // Drive to the last surface via the keyboard on the Next button.
       await page.locator('.mnav-next').focus();
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 10; i++) {
         await page.keyboard.press('Enter');
         await expect
           .poll(() => surfaceAttr(page), { timeout: SETTLE })
-          .toBe(String(Math.min(i + 1, 8)));
+          .toBe(String(Math.min(i + 1, 10)));
         await page.waitForTimeout(FLIP_MS);
       }
-      expect(await surfaceAttr(page)).toBe('8');
+      expect(await surfaceAttr(page)).toBe('10');
 
       // Next is now disabled; focus must have moved to a nav control (home),
       // not been dropped to <body>.
@@ -324,7 +326,7 @@ test.describe('reduced motion', () => {
 
     await page.locator('.mnav-next').click();
     await expect.poll(() => surfaceAttr(page), { timeout: SETTLE }).toBe('1');
-    await expect(page.locator('.mobile-indicator')).toHaveText('2 / 9');
+    await expect(page.locator('.mobile-indicator')).toHaveText('2 / 11');
     await page.waitForTimeout(FLIP_MS); // settle in case the environment ignores reduced motion
 
     await page.locator('.mnav-home').click();
