@@ -701,9 +701,20 @@ body {
     gap: clamp(.3rem, .95vh, .5rem);
   }
 
+  /* Capped by width too: a narrow but tall window (1024x1024) would
+     otherwise get tall-screen sizes on a page too narrow to fit them. */
+  .page-content .skill-groups {
+    gap: clamp(.45rem, min(2.2vh, 1.1vw), 1.3rem);
+  }
+
+  .page-content .skill-group-title {
+    font-size: clamp(.65rem, min(1.2vh, .9vw), .74rem);
+    margin-bottom: clamp(.2rem, min(.9vh, .45vw), .5rem);
+  }
+
   .page-content .skills-box-compact span {
     white-space: nowrap;
-    font-size: clamp(.64rem, 1.25vh, .74rem);
+    font-size: clamp(.62rem, min(1.38vh, .95vw), .8rem);
     padding: clamp(.22rem, .62vh, .38rem) clamp(.36rem, 1vh, .6rem);
   }
 
@@ -845,8 +856,17 @@ body {
       gap: clamp(.3rem, 1.5cqh, .55rem);
     }
 
+    .page-content .skill-groups {
+      gap: clamp(.5rem, 2.4cqh, 1.05rem);
+    }
+
+    .page-content .skill-group-title {
+      font-size: clamp(.65rem, min(1.9cqh, 2.6cqw), .74rem);
+      margin-bottom: clamp(.25rem, 1.3cqh, .5rem);
+    }
+
     .page-content .skills-box-compact span {
-      font-size: clamp(.62rem, min(2.1cqh, 2.9cqw), .8rem);
+      font-size: clamp(.64rem, min(2.2cqh, 3cqw), .82rem);
       padding: clamp(.22rem, .65cqh, .45rem) clamp(.36rem, 1.1cqh, .7rem);
     }
 
@@ -1161,6 +1181,78 @@ body {
 .skills-box-compact span i {
   font-size: 1.1em;
   color: var(--main-color);
+}
+
+/* Skill groups: the chips are split into the CV's four categories so a
+   recruiter can scan them by area instead of reading one unsorted cloud. */
+.skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skill-group-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .5rem;
+  font-family: "Inter", sans-serif;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--main-color);
+}
+
+.skill-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(var(--main-color-rgb), .3);
+}
+
+.skill-group .skills-box-compact {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+/* Narrow phones wrap the chips into more rows, so the groups tighten up to
+   keep the Skills page close to one screen. */
+@media (max-width: 480px) {
+  .skill-groups {
+    gap: .65rem;
+  }
+
+  .skill-group-title {
+    font-size: .68rem;
+    margin-bottom: .3rem;
+  }
+
+  .skill-group .skills-box-compact {
+    gap: .3rem;
+  }
+
+  .skill-group .skills-box-compact span {
+    gap: .25rem;
+    font-size: .7rem;
+    padding: .26rem .45rem;
+  }
+}
+
+/* Short phones (e.g. 360x640, 320x568) get the tightest spacing. */
+@media (max-width: 1023px) and (max-height: 700px) {
+  .skill-groups {
+    gap: .45rem;
+  }
+
+  .skill-group-title {
+    margin-bottom: .2rem;
+  }
+
+  .skill-group .skills-box-compact span {
+    font-size: .66rem;
+    padding: .2rem .4rem;
+  }
 }
 
 /* Portfolio Box */
@@ -2220,5 +2312,29 @@ body.viewer-open {
 
   .book-dots span {
     width: 1.1rem;
+  }
+}
+
+/* Narrow desktop windows (1024-1180px wide) give each book page only about
+   385px, so the grouped skill chips use fixed compact sizes there. Fixed
+   sizes also keep browsers without container queries from scaling the chips
+   to the full window height and overflowing the page. */
+@media (min-width: 1024px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .page-content .skill-groups {
+    gap: .7rem;
+  }
+
+  .page-content .skill-group-title {
+    font-size: .65rem;
+    margin-bottom: .3rem;
+  }
+
+  .page-content .skills-box-compact {
+    gap: .35rem;
+  }
+
+  .page-content .skills-box-compact span {
+    font-size: .7rem;
+    padding: .26rem .45rem;
   }
 }
