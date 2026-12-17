@@ -2338,3 +2338,94 @@ body.viewer-open {
     padding: .26rem .45rem;
   }
 }
+
+/* Jacques van Heerden (35317906) - Inside back cover call-to-action.
+   Desktop book only: it fills the right half under the page stack (pages
+   carry inline z-indexes above it), so it appears beside the Contact page
+   once the last sheet turns. Hidden everywhere else. */
+.back-panel,
+.back-panel a {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .back-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.6rem, 1.8vh, 1.1rem);
+    padding: 2.5rem 3rem;
+    text-align: center;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(157, 76, 205, .22), transparent 55%),
+      radial-gradient(circle at 15% 90%, rgba(56, 118, 255, .2), transparent 55%),
+      var(--pages-color);
+    border-top-right-radius: .6rem;
+    border-bottom-right-radius: .6rem;
+  }
+
+  .back-panel-kicker {
+    font-size: clamp(.68rem, 1.3vh, .8rem);
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--main-color);
+  }
+
+  .back-panel-title {
+    font-family: var(--display-font);
+    font-size: clamp(1.35rem, 3.4vh, 2rem);
+    line-height: 1.2;
+    color: var(--text-color);
+    max-width: 18ch;
+  }
+
+  .back-panel-text {
+    font-size: clamp(.8rem, 1.6vh, .95rem);
+    line-height: 1.55;
+    color: var(--second-text-color);
+    max-width: 34ch;
+  }
+
+  .back-panel-actions .btn {
+    display: inline-flex;
+  }
+
+  .back-panel-actions {
+    display: flex;
+    gap: .8rem;
+    margin-top: .4rem;
+  }
+
+  .back-panel-social {
+    display: flex;
+    gap: .6rem;
+    margin-top: .4rem;
+  }
+
+  .back-panel-social a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border: var(--border);
+    border-radius: 50%;
+    font-size: 1.15rem;
+    color: var(--main-color);
+    transition: .3s ease;
+  }
+
+  .back-panel-social a:hover,
+  .back-panel-social a:focus-visible {
+    background: var(--main-color);
+    color: var(--white-color);
+  }
+}
