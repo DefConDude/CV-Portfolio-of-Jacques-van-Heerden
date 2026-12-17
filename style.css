@@ -775,7 +775,7 @@ body {
   }
 
   .book-page.page-left .profile-facts li {
-    font-size: clamp(.64rem, 1.25vh, .78rem);
+    font-size: clamp(.74rem, 1.45vh, .84rem);
     padding: clamp(.12rem, .45vh, .25rem) clamp(.35rem, 1vh, .6rem);
   }
 
@@ -912,7 +912,7 @@ body {
     }
 
     .book-page.page-left .profile-facts li {
-      font-size: clamp(.62rem, min(1.85cqh, 2.8cqw), .78rem);
+      font-size: clamp(.74rem, min(2cqh, 3.1cqw), .84rem);
     }
   }
 }
@@ -938,9 +938,10 @@ body {
 }
 
 .profile-page h2 {
+  font-family: var(--display-font);
   font-size: clamp(1.5rem, 5vw, 2.1rem);
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: .02rem;
   color: var(--text-color);
   margin-bottom: .6rem;
@@ -981,7 +982,7 @@ body {
 }
 
 .profile-page p {
-  text-align: justify;
+  text-align: left;
   font-size: clamp(.85rem, 2vw, .95rem);
   color: var(--text-color);
   line-height: 1.6;
@@ -1327,11 +1328,6 @@ body {
   line-height: 1.4;
 }
 
-.portfolio-box .info-box p:nth-of-type(1) {
-  font-weight: 600;
-  color: var(--text-color);
-}
-
 .portfolio-box .btn-box {
   display: flex;
   justify-content: center;
@@ -1358,7 +1354,7 @@ body {
   border: var(--border);
   border-radius: 1rem;
   padding: .25rem .6rem;
-  font-size: clamp(.7rem, 1.7vw, .78rem);
+  font-size: clamp(.78rem, 1.7vw, .84rem);
   line-height: 1.3;
   color: var(--second-text-color);
   background: rgba(var(--main-color-rgb), 0.05);
