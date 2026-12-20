@@ -89,9 +89,11 @@ async function openPortfolio(page, viewport, { flatten = true } = {}) {
     await page.addStyleTag({ content: MEASUREMENT_MODE_CSS });
   } else if (viewport.mode === 'book') {
     // Wait for the scripted intro to settle rather than sleeping for a fixed
-    // period: the intro is done once every leaf is laid flat and restacked.
+    // period: the intro is done once every leaf is laid flat and restacked,
+    // and the slower intro turn speed (html.intro-turning) has been dropped.
     await page.waitForFunction(
       () =>
+        !document.documentElement.classList.contains('intro-turning') &&
         Array.from(document.querySelectorAll('.book-page.page-right')).every(
           (el) => !el.classList.contains('turn') && el.style.zIndex !== ''
         ),
