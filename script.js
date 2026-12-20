@@ -60,11 +60,11 @@ function openPage(pageEl, index) {
     }, RESTACK_MS);
 }
 
-function closePage(pageEl, index) {
+function closePage(pageEl, index, restackMs = RESTACK_MS) {
     pageEl.classList.remove('turn');
     setTimeout(() => {
         pageEl.style.zIndex = closedZIndex(index);
-    }, RESTACK_MS);
+    }, restackMs);
 }
 
 /****************************************************************/
@@ -118,16 +118,17 @@ function openBook(startDelay = 100) {
    bookkeeping (the reference's double-decrement reverseIndex) that left pages
    stranded whenever the page count changed. Returns the timestamp at which the
    last sheet has finished its full flip. */
-function closeBook(startDelay = 0) {
+function closeBook(startDelay = 0, stagger = STAGGER_MS, flipMs = FLIP_MS) {
     pages
         .slice()
         .reverse()
         .forEach((pageEl, step) => {
             const index = pages.length - 1 - step;
-            setTimeout(() => closePage(pageEl, index), startDelay + (step + 1) * STAGGER_MS);
+            // Restack at the flip's halfway point, when the page is edge-on.
+            setTimeout(() => closePage(pageEl, index, flipMs / 2), startDelay + (step + 1) * stagger);
         });
 
-    return startDelay + pages.length * STAGGER_MS + FLIP_MS;
+    return startDelay + pages.length * stagger + flipMs;
 }
 
 /****************************************************************/
@@ -213,32 +214,45 @@ function settleBookOpenInstantly(coverRight, pageLeft) {
     });
 }
 
-/* Plays the full choreographed intro, mirroring the reference book's timeline:
-     - The cover flips open at 2100ms.
-     - As the cover swings away it drops behind the pages at 2800ms.
-     - The profile spread is raised just behind the opening pages at 3200ms.
-     - The pages fan closed starting at 2300ms with a 200ms stagger, so their
-       flips overlap the cover's and each other's into one flowing motion.
+/* The intro opens on the last spread of the booklet (the Contact page beside
+   the "Thanks for reading" back panel), then turns the pages back one at a
+   time until it reaches the profile:
+     - The cover is already out of the way at first paint, so the book fades
+       in showing the Contact spread rather than a closed cover.
+     - The spread holds for a moment after the 2s fade-in finishes.
+     - Each sheet then turns back with a stagger long enough that the turns
+       read as one by one, with only a slight overlap between them.
    Returns the timestamp at which the last page finishes its flip. */
+const INTRO_HOLD_MS = 2600;
+/* Each intro turn takes 1.6s (vs 1s for a manual turn); keep in sync with the
+   html.intro-turning rule in style.css. */
+const INTRO_FLIP_MS = 1600;
+const INTRO_STAGGER_MS = 1100;
+
 function playIntro(coverRight, pageLeft) {
-    const COVER_OPEN_AT = 2100;
+    // Put the cover in its opened position with no motion: .skip-intro freezes
+    // the flip transition for the first frames, then is removed so the page
+    // turns below animate normally. The wrapper fade still plays.
+    document.documentElement.classList.add('skip-intro');
+    coverRight.classList.add('turn');
+    coverRight.style.zIndex = -1;
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            document.documentElement.classList.remove('skip-intro');
+        });
+    });
 
-    setTimeout(() => coverRight.classList.add('turn'), COVER_OPEN_AT);
-    setTimeout(() => {
-        coverRight.style.zIndex = -1;
-    }, 2800);
-
-    // Pages begin fanning closed just after the cover starts opening, with the
-    // overlapping 200ms stagger that gives the reference its flowing motion.
-    const settledAt = closeBook(COVER_OPEN_AT);
+    document.documentElement.classList.add('intro-turning');
+    const settledAt = closeBook(INTRO_HOLD_MS, INTRO_STAGGER_MS, INTRO_FLIP_MS);
 
     // Raise the profile to the front only once every page has finished its
     // flip. The reference raised it early (3200ms, mid-flip) which let the
     // profile flash through a page still rotating over the left side — the
     // "jumps to home" glitch. Waiting until the pages have settled keeps the
-    // same look without that artefact.
+    // same look without that artefact. Manual turns go back to the 1s speed.
     setTimeout(() => {
         pageLeft.style.zIndex = 20;
+        document.documentElement.classList.remove('intro-turning');
     }, settledAt);
 
     return settledAt;

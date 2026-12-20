@@ -163,6 +163,13 @@ body {
     transform: rotateY(-180deg);
   }
 
+  /* Slower, more deliberate turns while the load intro walks back from the
+     Contact spread to the profile. Keep in sync with INTRO_FLIP_MS in
+     script.js; manual page turns keep the 1s speed above. */
+  html.intro-turning .book-page.page-right {
+    transition-duration: 1.6s;
+  }
+
   .book-page .page-front,
   .book-page .page-back {
     position: absolute;
